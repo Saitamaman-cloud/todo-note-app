@@ -1,0 +1,25 @@
+@import url("./style-v65.css?v=65");
+
+.todo-mode-switch { grid-template-columns: 1fr 1fr 1.35fr; }
+.todo-mode-button { padding-inline: 2px; font-size: .9rem; }
+@media (max-width: 359px) {
+  .todo-mode-button { font-size: .8rem; }
+}
+.completed-summary {
+  margin: 0 0 6px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.completed-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+  color: var(--accent-dark);
+  font-size: .95rem;
+}
+.completed-date::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
