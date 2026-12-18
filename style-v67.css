@@ -1,0 +1,65 @@
+@import url("./style-v66.css?v=66");
+
+.completed-filters,
+.completed-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.completed-filters { margin-bottom: 10px; }
+.completed-filters .input,
+.completed-filters .select {
+  min-height: 44px;
+  min-width: 0;
+  padding-inline: 10px;
+}
+.completed-filters .select { font-size: .88rem; }
+.completed-summary { font-size: .8rem; margin-bottom: 12px; }
+.completed-row {
+  padding-right: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.completed-open {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  text-align: left;
+  padding: 10px 0 10px 12px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.completed-open span { font-size: .8rem; color: var(--muted); }
+.completed-copy {
+  font-weight: 700;
+  font-size: .875rem;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border: 0;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 11px;
+}
+.completed-copy:active { filter: brightness(.92); }
+.completed-open:active { background: var(--surface-soft); }
+.app-shell:has(#view-todo.is-active #completed-controls:not([hidden])) #message.is-error {
+  position: sticky;
+  top: 6px;
+  z-index: 3;
+}
+.completed-row button:focus-visible { outline: 2px solid var(--accent); }
+#todo-copy-summary { overflow-wrap: anywhere; font-weight: 700; }
+#todo-copy-history .input, #todo-copy-history .select { min-width: 0; min-height: 44px; padding-inline: 8px; }
+#todo-copy-history .select { font-size: .9rem; }
+#todo-copy-children .todo-copy-option { margin: 4px 0; font-size: .9rem; }
+#todo-copy-dialog .muted { font-size: .85rem; }
+@media (max-width: 359px) {
+  #todo-copy-dialog .dialog-card { padding: 14px; }
+  .todo-copy-dialog-actions button { padding-inline: 4px; }
+}
