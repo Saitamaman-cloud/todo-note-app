@@ -1,0 +1,112 @@
+@import url("./style-v67.css?v=67");
+
+.completed-toolbar,
+.completed-toolbar [role="group"] {
+  display: flex;
+  align-items: center;
+}
+.completed-toolbar {
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.completed-toolbar [role="group"] {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 2px;
+}
+.completed-toolbar button {
+  min-height: 44px;
+  font-size: .88rem;
+  font-weight: 700;
+  padding-inline: 12px;
+  border-radius: 7px;
+}
+.completed-toolbar [role="group"] button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 40px;
+}
+.completed-toolbar [role="group"] button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent-dark);
+  box-shadow: 0 1px 4px #203b351c;
+}
+.completed-row.title-only { min-height: 46px; }
+.completed-row.title-only .completed-open {
+  min-height: 44px;
+  align-content: center;
+  padding-block: 6px;
+}
+.completed-row.title-only .completed-copy {
+  background: transparent;
+  padding-inline: 8px;
+}
+label.completed-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-left: 12px;
+  cursor: pointer;
+}
+label.completed-row .completed-open { padding-left: 2px; }
+label.completed-row input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+label.completed-row:has(:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+#completed-actions:not([hidden]) {
+  position: sticky;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 8px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 -3px 14px #203b3514;
+}
+#completed-actions button {
+  padding-inline: 6px;
+  min-height: 44px;
+  font-size: .9rem;
+}
+#completed-count { text-align: center; font-size: .84rem; color: var(--accent-dark); }
+#view-todo:has(#completed-actions:not([hidden])) .completed-row { scroll-margin-bottom: 150px; }
+.completed-review:not([hidden]) {
+  max-height: min(34dvh, 330px);
+  overflow: auto;
+  margin-top: 10px;
+  border-block: 1px solid var(--line);
+}
+.completed-review label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 9px 1px;
+  overflow-wrap: anywhere;
+}
+.completed-review label + label { border-top: 1px solid var(--line); }
+.completed-review span { color: var(--muted); font-size: .85rem; }
+.completed-review .select {
+  font-size: .9rem;
+  min-height: 44px;
+  padding-inline: 6px;
+  min-width: 0;
+}
+.completed-warning { color: var(--danger); font-size: .9rem; }
+.completed-deletion .todo-copy-dialog-actions button { padding-inline: 4px; }
+@media (max-width: 375px) {
+  .completed-toolbar button { padding-inline: 7px; font-size: .82rem; }
+  #completed-actions:not([hidden]) { padding-inline: 5px; gap: 4px; }
+  #completed-actions button, #completed-count { font-size: .8rem; }
+}
