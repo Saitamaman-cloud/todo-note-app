@@ -1,0 +1,78 @@
+@import url("./style-v70.css?v=70");
+
+#todo-subtasks .subtask-list {
+  container-type: inline-size;
+  margin-block: 4px;
+}
+#todo-subtasks .daily-row {
+  grid-template-columns: minmax(0, 1fr) max(64px, 4em);
+  column-gap: 5px;
+  padding-block: 0;
+}
+#todo-subtasks .daily-row:has(.finish-today) {
+  grid-template-columns: minmax(0, 1fr) auto max(64px, 4em);
+}
+#todo-subtasks .subtask-title {
+  padding: 5px 2px;
+  line-height: 1.36;
+}
+#todo-subtasks .subtask-status {
+  margin-block: 0;
+  padding: 4px 8px;
+  line-height: 1.35;
+}
+#todo-subtasks .subtask-title:has(.daily-info) { text-decoration: none; }
+#todo-subtasks .is-done .subtask-name { text-decoration: line-through; }
+#todo-subtasks .daily-info {
+  justify-content: flex-start;
+  gap: 1px 10px;
+  padding: 0;
+  margin-top: 1px;
+  line-height: 1.35;
+  white-space: normal;
+}
+#todo-subtasks .day-missed { padding: 0; }
+#todo-subtasks .daily-info > span {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#todo-subtasks .finish-today {
+  position: relative;
+  min-height: 34px;
+  padding: 4px 9px;
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--accent);
+  touch-action: manipulation;
+}
+/* Keep the same finger target as the status control, within the row. */
+#todo-subtasks .finish-today::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  height: max(44px, 100%);
+}
+@container (14rem < width <= 18rem) {
+  #todo-subtasks .daily-row:has(.finish-today) {
+    grid-template-columns: minmax(0, 1fr) minmax(64px, 6.1rem);
+    grid-template-rows: repeat(2, minmax(44px, auto));
+  }
+  #todo-subtasks .daily-row:has(.finish-today) .subtask-title { grid-row: 1 / 3; }
+  #todo-subtasks .daily-row:has(.finish-today) .subtask-status { grid-area: 1 / 2; }
+  #todo-subtasks .finish-today { grid-area: 2 / 2; }
+}
+/* At large text sizes, give the title the full width above both actions. */
+@container (width <= 14rem) {
+  #todo-subtasks .daily-row:has(.finish-today) {
+    grid-template-columns: minmax(0, 1fr) max(64px, 4em);
+    grid-template-rows: auto minmax(44px, auto);
+  }
+  #todo-subtasks .daily-row:has(.finish-today) .subtask-title { grid-column: 1 / -1; }
+  #todo-subtasks .finish-today { justify-self: end; }
+}
