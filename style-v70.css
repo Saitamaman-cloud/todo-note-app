@@ -1,0 +1,18 @@
+@import url("./style-v69.css?v=69");
+
+#todo-copy-conflicts .dialog-card { padding: 16px; }
+#todo-copy-conflicts p { font-size: .93rem; }
+#todo-copy-conflicts ul {
+  list-style: none;
+  padding: 8px 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  max-height: min(26dvh, 240px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#todo-copy-conflicts li { padding-block: 4px; }
+#todo-copy-conflicts .todo-copy-dialog-actions { grid-template-columns: minmax(0, 1fr); }
+#todo-copy-conflicts button { min-height: 44px; padding-inline: 8px; }
+#todo-copy-only-hint { margin: 0; font-size: .87rem; color: var(--accent-dark); }
