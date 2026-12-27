@@ -1,0 +1,56 @@
+@import url("./style-v71.css?v=71");
+
+/* Only the text scrolls. Let the browser arbitrate horizontal pans vs page scrolling. */
+.todo-row .todo-row-title-text,
+.completed-row .completed-open strong,
+.subtask-row .subtask-title .subtask-name {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-overflow: clip;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.todo-row .todo-row-title-text { flex-shrink: 1; }
+.subtask-row .subtask-title { min-width: 0; }
+.subtask-row.is-done .subtask-name { text-decoration: line-through; }
+#todo-subtasks .daily-row {
+  grid-template-columns: 24px minmax(0, 1fr) max(64px, 4em);
+  column-gap: 3px;
+}
+#todo-subtasks .subtask-today-target {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#todo-subtasks .subtask-today-target input {
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#todo-subtasks .is-planned { background: var(--surface-soft); }
+#todo-subtasks .daily-row :is(.finish-today,.subtask-status):disabled {
+  opacity: .58;
+  cursor: default;
+}
+#todo-subtasks .daily-row:has(.finish-today) {
+  grid-template-columns: 24px minmax(0, 1fr) auto max(64px, 4em);
+}
+@container (width <= 19rem) {
+  #todo-subtasks .daily-row:has(.finish-today) {
+    grid-template-columns: 24px minmax(0, 1fr) minmax(64px, 6.1rem);
+    grid-template-rows: repeat(2, minmax(44px, auto));
+  }
+  #todo-subtasks .daily-row:has(.finish-today) .subtask-today-target { grid-area: 1 / 1 / 3 / 2; }
+  #todo-subtasks .daily-row:has(.finish-today) .subtask-title { grid-area: 1 / 2 / 3 / 3; }
+  #todo-subtasks .daily-row:has(.finish-today) .subtask-status { grid-area: 1 / 3; }
+  #todo-subtasks .daily-row .finish-today { grid-area: 2 / 3; justify-self: end; }
+}
