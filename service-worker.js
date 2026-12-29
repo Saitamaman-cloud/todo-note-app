@@ -1,4 +1,4 @@
-const CACHE_NAME = "today-memo-todo-cache-v74";
+const CACHE_NAME = "today-memo-todo-cache-v75";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -33,10 +33,11 @@ const APP_FILES = [
   "./style-v70.css?v=70",
   "./style-v71.css?v=71",
   "./style-v74.css?v=74",
+  "./style-v75.css?v=75",
   "./subtask-days-v72.js?v=72",
-  "./app-v73.js?v=73",
-  "./db-v74.js?v=74",
-  "./subtasks-v74.js?v=74",
+  "./app-v75.js?v=75",
+  "./db-v75.js?v=75",
+  "./subtasks-v75.js?v=75",
   "./shared.js?v=32",
   "./shared-bridge.js?v=32",
   "./supabase-config.js?v=32",

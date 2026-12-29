@@ -1,0 +1,7 @@
+@import url("./style-v74.css?v=74");
+
+#todo-subtasks .subtask-summary { flex-basis: 100%; }
+#todo-subtasks .subtask-plan-all { color: var(--accent-dark); background: var(--accent-soft); }
+#todo-subtasks .subtask-plan-all[hidden], #todo-routine-selected[hidden] { display: none; }
+#todo-detail-routine { margin-top: 10px; }
+#routine-from-todo-hint { margin: 0 0 12px; }
